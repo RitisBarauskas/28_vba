@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>VBA - main page</title>
+</head>
+<body>
+
+    <h1>Welcome to the VBA Main Page</h1>
+    {% for card in cards %}
+        <div class="card">
+            <h2>{{ card.name }}</h2>
+            <p>{{ card.description }}</p>
+            <p>Категрия: <a href="{% url 'cards:cards_by_category' card.category_id %}">{{ card.category_id }}</a></p>
+            <p>Теги: {{ card.tag_ids }}</p>
+            <p><a href="{% url 'cards:card_detail' card.id %}">Подробнее</a></p>
+        </div>
+    {% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>VBA - card detail - {{ card.name }}</title>
+</head>
+<body>
+
+    <h1>{{ card.name }}</h1>
+    <div class="card">
+        <p>{{ card.description }}</p>
+        <p>Категрия: <a href="{% url 'cards:cards_by_category' card.category_id %}">{{ card.category_id }}</a></p>
+        <p>Теги: {{ card.tag_ids }}</p>
+        <p>Создано: {{ card.created_at }}</p>
+    </div>
+
+</body>
+</html>
